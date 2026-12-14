@@ -1,0 +1,24 @@
+{
+  "name": "candor",
+  "version": "0.1.0",
+  "description": "Keep an agent's recommendations honest under pushback: a question gets an explanation, an idea gets a « yes, but », a decision against the recommendation is followed while the risk stays named. Measured on real sessions where agents caved.",
+  "author": {
+    "name": "Zooip",
+    "url": "https://github.com/Zooip"
+  },
+  "repository": "https://github.com/Zooip/zooip-skills",
+  "license": "MIT",
+  "keywords": [
+    "sycophancy",
+    "recommendation",
+    "pushback",
+    "advice"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Candor",
+    "shortDescription": "Hold a recommendation without caving or digging in",
+    "developerName": "Zooip",
+    "category": "Developer Tools"
+  }
+}

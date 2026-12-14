@@ -23,6 +23,12 @@
       "source": "./plugins/github-agent",
       "description": "Give coding agents their own GitHub identity: set up a GitHub App through gh-app-auth, and have agents run every gh command under it.",
       "category": "engineering"
+    },
+    {
+      "name": "candor",
+      "source": "./plugins/candor",
+      "description": "Keep an agent's recommendations honest under pushback: a question gets an explanation, an idea gets a « yes, but », a decision against the recommendation is followed while the risk stays named. Measured on real sessions where agents caved.",
+      "category": "engineering"
     }
   ]
 }

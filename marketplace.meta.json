@@ -15,6 +15,7 @@
   "plugins": [
     "pre-project",
     "visual-grilling",
-    "github-agent"
+    "github-agent",
+    "candor"
   ]
 }
