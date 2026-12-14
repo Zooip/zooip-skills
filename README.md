@@ -4,7 +4,7 @@ Agent skills for Claude Code, Codex and any tool [rulesync](https://github.com/d
 
 | Plugin | Skills | Needs |
 | -- | -- | -- |
-| [`pre-project`](#pre-project) | `setup-pre-project`, `pre-project`, `preliminary-study`, `exploration`, `ux-design`, `architecture`, `breakdown` | `visual-grilling`, mattpocock-skills |
+| [`pre-project`](#pre-project) | `setup-pre-project`, `pre-project`, `preliminary-study`, `exploration`, `ux-design`, `architecture`, `consolidation`, `spec-review` | `visual-grilling`, mattpocock-skills |
 | [`visual-grilling`](#visual-grilling) | `visual-grilling` | mattpocock-skills (`grilling`) |
 | [`github-agent`](#github-agent) | `setup-github-agent`, `github-agent` | `gh`, gh-app-auth |
 | [`candor`](#candor) | `candor` | — |
@@ -13,35 +13,38 @@ Each plugin lives in `plugins/<plugin>/`, with its skills in `plugins/<plugin>/s
 
 ## Pre-project
 
-Take a project from a loose need to tickets an agent can grab, in five phases. Each phase leaves a document the next one starts from, so a phase can run in a fresh session or be picked up by someone else.
+Take a project from a loose need to a reviewed implementation mandate in five phases. A working memory on disk preserves decisions, open questions and phase documents so a fresh session can pick up where you left off.
 
 | Skill | Role |
 | -- | -- |
-| [`/setup-pre-project`](plugins/pre-project/skills/setup-pre-project/SKILL.md) | Run once per repo: what a project is in your tools, where phase documents live, their language, the triage labels, the end users and the design system |
+| [`/setup-pre-project`](plugins/pre-project/skills/setup-pre-project/SKILL.md) | Run once per repo: what a project is in your tools, where phase documents live, their language, where to store the working memory, and the UX context |
 | [`/pre-project <project>`](plugins/pre-project/skills/pre-project/SKILL.md) | Entry point: finds the current phase of a project and names the next skill |
 | [`/preliminary-study`](plugins/pre-project/skills/preliminary-study/SKILL.md) | Phase 1: what the code does today, the state of the art outside it, blockers, traps, the questions the spec leaves open |
 | [`/exploration`](plugins/pre-project/skills/exploration/SKILL.md) | Phase 2: widen the field of solutions, then converge through a visual grilling session |
-| [`/ux-design`](plugins/pre-project/skills/ux-design/SKILL.md) | Phase 3: job stories, friction budget, low-fidelity options, a clickable prototype, an independent review (cognitive walkthrough, heuristics, WCAG 2.2) and a test with a real end user, distilled into Given/When/Then acceptance criteria. A short path for small interfaces; skipped when there is none |
-| [`/architecture`](plugins/pre-project/skills/architecture/SKILL.md) | Phase 4: modules, interfaces, stable technical names, blast radius, for peer review |
-| [`/breakdown`](plugins/pre-project/skills/breakdown/SKILL.md) | Phase 5: tracer-bullet tickets, with open questions carried as provisional rules |
+| [`/ux-design`](plugins/pre-project/skills/ux-design/SKILL.md) | Phase 3: design the user flows, select UX methods based on risk, and write Given/When/Then acceptance criteria |
+| [`/architecture`](plugins/pre-project/skills/architecture/SKILL.md) | Phase 4: modules, interfaces and technical names grounded in the code, with explicit trade-offs for decisions likely to change |
+| [`/consolidation`](plugins/pre-project/skills/consolidation/SKILL.md) | Phase 5: assemble, review and hand off the implementation mandate |
+| [`spec-review`](plugins/pre-project/skills/spec-review/SKILL.md) | Review whether a specification is actionable and faithful to the decisions behind it |
 
 An open question never stalls the pre-project unless its answer would change the direction (a **pivot**). Any other question (a **setting**) proceeds on a working hypothesis, recorded with who answers it and where the answer will land.
 
-Works with any tracker and documentation system: Linear, Jira with Confluence, GitHub Issues with docs in the repo, local markdown, or one you describe.
+Works with the project's configured documentation and optional tracker.
+
+When upgrading from 0.4.0, resume an unfinished breakdown at Consolidation once the earlier phases are complete. Existing tickets and publication records are preserved. Completed handoffs keep their delivery references and pending reports.
 
 ### Requirements
 
 - The `visual-grilling` plugin: `/exploration` runs its convergence through it.
-- The [mattpocock-skills](https://github.com/mattpocock/skills): the phases build on `grilling`, `codebase-design` and `to-tickets` (and `prototype` when the UX design builds a prototype in the app), and on the configuration `/setup-matt-pocock-skills` writes (issue tracker, glossary).
-- Access to your tracker and documentation system from the agent (an MCP server or a CLI such as `gh`).
+- The [mattpocock-skills](https://github.com/mattpocock/skills): the phases use `grilling`, `codebase-design` and `prototype` as applicable.
+- Access to the configured documentation system when publishing the mandate.
+- Optional: [Candor](#candor) for steadier recommendations during grilling.
 
 Install all the pre-project skills together: the phase skills read shared conventions from `plugins/pre-project/skills/pre-project/references/`. Neither rulesync nor the plugins resolve dependencies for you: every skill checks they are there before it starts, and names the line that installs them if one is missing.
 
 ### Then
 
-1. Run `/setup-matt-pocock-skills` if the repo has no `docs/agents/issue-tracker.md`.
-2. Run `/setup-pre-project`.
-3. Run `/pre-project <your project>` and follow the phase it names.
+1. Run `/setup-pre-project`.
+2. Run `/pre-project <your project>` and follow the phase it names.
 
 ## Visual grilling
 
