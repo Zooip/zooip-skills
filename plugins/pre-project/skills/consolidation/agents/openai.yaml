@@ -1,0 +1,5 @@
+interface:
+  display_name: "Consolidation"
+  short_description: "Prepare a reviewed implementation mandate"
+policy:
+  allow_implicit_invocation: false

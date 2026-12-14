@@ -42,12 +42,12 @@ This skill keeps **counts in two columns, not times** (this skill):
 
 A heuristic evaluation and a cognitive walkthrough need opposite inputs (this skill, from the two methods below):
 
-- the **blind evaluator** gets no action sequence. It runs the heuristics, the success criteria, the accessibility check, and a free attempt at each job story, as a newcomer would;
-- the **sequence evaluator** gets the action sequence of each job story (the steps and the expected actions, without the reasons for them) and runs the cognitive walkthrough, which is defined on that sequence.
+- the **blind evaluator** gets no action sequence. It runs the heuristics, the success criteria, the accessibility check, and a free attempt at the selected tasks where the support permits it, as a newcomer would;
+- the **sequence evaluator** gets the action sequence of each selected task (the steps and the expected actions, without the reasons for them) and runs the cognitive walkthrough, which is defined on that sequence.
 
 An evaluator who knows the expected path stops seeing what a newcomer sees, and an answer once known cannot be forgotten. So with a single sub-agent, the order is fixed: the blind look first, its findings handed back, then the sequence for the walkthrough. Neither evaluator ever gets the design reasoning or the rejected options.
 
-A blind agent still is no end user: it reads the whole page source, closed menus and off-screen labels included, so its success proves little about how easy the interface is to learn. That proof is the user test, where the participant never gets the sequence.
+A blind agent still is no end user: it reads the whole page source, closed menus and off-screen labels included, so its success proves little about how easy the interface is to learn. A test with representative users provides direct observations on those tasks. Give participants the task goals without the sequence.
 
 ## Cognitive walkthrough
 
@@ -62,11 +62,11 @@ Where no plausible story can be told, Wharton et al. record that it could not, a
 
 **Evidence for every yes (this skill)**: the story behind a « yes » names what is visible at that step: a label, a position, a state, the feedback shown. A « yes » with no visible evidence is a finding. An evaluator that knows the task answers yes too easily; tying the story to the screen is the guard.
 
-A failed step is a finding, rated on the severity scale. This skill runs the walkthrough on every job story before the user test, so the end user meets a prototype without the obvious blocks.
+A failed step is a finding, rated on the severity scale. Run the walkthrough on the journeys selected in the plan. When both methods are selected, use its findings to address obvious blocks before the user test.
 
 ## Accessibility check
 
-The target is **WCAG 2.2, level AA** unless `ux.md` sets another ([w3.org/TR/WCAG22](https://www.w3.org/TR/WCAG22/), [quick reference](https://www.w3.org/WAI/WCAG22/quickref/), [new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)). Level AA includes the level A criteria. A prototype can be judged on these; the rest is checked in the real app:
+For the Web the default target is **WCAG 2.2, level AA** unless `ux.md` sets another ([w3.org/TR/WCAG22](https://www.w3.org/TR/WCAG22/), [quick reference](https://www.w3.org/WAI/WCAG22/quickref/), [new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)). Level AA includes the level A criteria. Determine all applicable requirements for the affected journeys. The table gives common checks. Check what the available support can establish and carry the rest to the real app:
 
 | Criterion | What to check |
 | -- | -- |
@@ -84,7 +84,7 @@ The target is **WCAG 2.2, level AA** unless `ux.md` sets another ([w3.org/TR/WCA
 
 Usage contexts in `ux.md` may set larger targets (touch use often does); the larger value wins.
 
-Each criterion ends with one of three outcomes: **met**, **finding** (with a severity), or **not judged on this prototype**, with the reason. A criterion not judged is carried into the acceptance criteria or the architecture's agent notes, to be checked in the app. An empty verdict is better than a guessed one (this skill).
+Each criterion ends with one of three outcomes: **met**, **finding** (with a severity), or **not judged on the available evidence**, with the reason. A criterion not judged is carried into the acceptance criteria with the check to run in the app. An empty verdict is better than a guessed one (this skill).
 
 **Contrast is computed, never estimated by eye**, from the colour values in the tokens or the prototype's CSS. WCAG defines the [contrast ratio](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) as (L1 + 0.05) / (L2 + 0.05), L1 being the lighter colour's [relative luminance](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance): L = 0.2126 R + 0.7152 G + 0.0722 B, where each channel is c / 255, linearised as c / 12.92 when it is at most 0.04045, ((c + 0.055) / 1.055) ^ 2.4 otherwise.
 
@@ -93,7 +93,7 @@ Each criterion ends with one of three outcomes: **met**, **finding** (with a sev
 What an evaluator can judge depends on its tools; the review says which it had (this skill):
 
 - **With a browser tool** (the agent's own, Playwright, Chrome DevTools…): open the prototype, take screenshots at each width of the usage contexts in `ux.md`, a phone's included, go through each journey with the keyboard alone, and measure the rendered targets.
-- **Without one**: read the HTML and the CSS, judge what follows from them (labels, colours, declared sizes, source order), and mark the rest « not judged on this prototype »: focus visibility and occlusion, keyboard order as rendered, rendered target sizes.
+- **Without one**: read the HTML and the CSS, judge what follows from them (labels, colours, declared sizes, source order), and mark the rest « not judged on the available evidence »: focus visibility and occlusion, keyboard order as rendered, rendered target sizes.
 
 ## User test measures
 
@@ -112,9 +112,9 @@ The **System Usability Scale** (SUS; ten items, after the whole test) measures p
 Each acceptance criterion is a **Given / When / Then** scenario: Given describes « the initial context of the system », When « an event, or an action », Then « an expected outcome », on an observable output ([Gherkin reference](https://cucumber.io/docs/gherkin/reference/)); And and But continue a Given or a Then. The form comes from Dan North and Chris Matts's Behaviour-Driven Development: « A story's behaviour is simply its acceptance criteria », and the scenarios become « proper end-to-end functional tests » ([Introducing BDD](https://dannorth.net/introducing-bdd/); [Martin Fowler, GivenWhenThen](https://martinfowler.com/bliki/GivenWhenThen.html)).
 
 - Write them in the documents' language, with the end users' words; Gherkin's keywords exist in over 70 languages (French: Étant donné / Soit, Quand, Alors, Et, Mais).
-- The friction budget is a criterion like the others: « Given …, When the user records X from Y, Then it takes at most N physical and M mental operations ».
+- An agreed friction budget becomes an acceptance criterion: « Given …, When the user records X from Y, Then it takes at most N physical and M mental operations ».
 - This is the format, not a tool: no Cucumber required. Each criterion usually maps to one acceptance test (system or end to end) of the ticket that delivers it.
 
 ## Proportional effort
 
-Discount usability (« simple user testing with 5 participants, paper prototyping, and heuristic evaluation ») gives « a cheap, fast, and early focus on usability », and « bad user testing beats no user testing » ([discount usability: 20 years](https://www.nngroup.com/articles/discount-usability-20-years/), Nielsen, 2009). The light path of this skill applies the same idea to small interfaces: fewer steps rather than a skipped phase.
+Discount usability (« simple user testing with 5 participants, paper prototyping, and heuristic evaluation ») gives « a cheap, fast, and early focus on usability », and « bad user testing beats no user testing » ([discount usability: 20 years](https://www.nngroup.com/articles/discount-usability-20-years/), Nielsen, 2009). Choose the techniques that answer the open questions for the affected tasks.
