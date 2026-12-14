@@ -1,0 +1,3 @@
+interface:
+  display_name: "Candor"
+  short_description: "Hold a recommendation under a question, an idea or a decision against it"
