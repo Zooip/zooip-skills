@@ -7,6 +7,7 @@ Agent skills for Claude Code, Codex and any tool [rulesync](https://github.com/d
 | [`pre-project`](#pre-project) | `setup-pre-project`, `pre-project`, `preliminary-study`, `exploration`, `ux-design`, `architecture`, `breakdown` | `visual-grilling`, mattpocock-skills |
 | [`visual-grilling`](#visual-grilling) | `visual-grilling` | mattpocock-skills (`grilling`) |
 | [`github-agent`](#github-agent) | `setup-github-agent`, `github-agent` | `gh`, gh-app-auth |
+| [`candor`](#candor) | `candor` | — |
 
 Each plugin lives in `plugins/<plugin>/`, with its skills in `plugins/<plugin>/skills/`.
 
@@ -45,6 +46,18 @@ Install all the pre-project skills together: the phase skills read shared conven
 ## Visual grilling
 
 [`visual-grilling`](plugins/visual-grilling/skills/visual-grilling/SKILL.md) runs a grilling session with a board page: one diagram per option on structural questions, and answers on the page when the agent can publish Claude Artifacts. Usable on its own, on any design whose choices shape the architecture. It runs the rounds through `grilling` from the mattpocock-skills.
+
+## Candor
+
+[`candor`](plugins/candor/skills/candor/SKILL.md) helps an agent keep its recommendations steady under pushback. It explains the reason when questioned, weighs the trade-off when offered an alternative, and follows the user's decision while naming the remaining risk.
+
+For a Rulesync project that already generates its agent rules, add this source to install the skill and the always-loaded rule:
+
+```jsonc
+{ "source": "Zooip/zooip-skills", "path": "plugins/candor/skills", "skills": ["*"], "rules": ["*"], "rulesPath": "plugins/candor/rules" }
+```
+
+With a native marketplace, install the skill with `/plugin install candor@zooip` in Claude Code or `codex plugin add candor` in Codex.
 
 ## GitHub Agent
 

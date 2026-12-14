@@ -115,21 +115,31 @@ def git(*args):
 
 
 def frontmatter(text):
-    """Parse the flat `key: value` frontmatter a SKILL.md carries. None if absent."""
+    """Parse skill frontmatter, including one level of metadata. None if absent."""
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---\n", 4)
     if end < 0:
         return None
     fields = {}
+    metadata = None
     for line in text[4:end].splitlines():
         if not line.strip():
             continue
         m = re.match(r"^([a-z-]+):\s*(.*)$", line)
-        if not m:
-            fields.setdefault("__invalid__", []).append(line)
+        if m:
+            key, value = m.groups()
+            fields[key] = value.strip().strip('"').strip("'")
+            metadata = {} if key == "metadata" and not value.strip() else None
+            if metadata is not None:
+                fields[key] = metadata
             continue
-        fields[m.group(1)] = m.group(2).strip().strip('"').strip("'")
+        child = re.match(r"^  ([a-zA-Z0-9_-]+):\s*(.*)$", line)
+        if metadata is not None and child:
+            key, value = child.groups()
+            metadata[key] = value.strip().strip('"').strip("'")
+        else:
+            fields.setdefault("__invalid__", []).append(line)
     return fields
 
 
