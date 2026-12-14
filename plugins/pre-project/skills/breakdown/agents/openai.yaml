@@ -1,5 +1,0 @@
-interface:
-  display_name: "Breakdown"
-  short_description: "Phase 5: tracer-bullet tickets"
-policy:
-  allow_implicit_invocation: false

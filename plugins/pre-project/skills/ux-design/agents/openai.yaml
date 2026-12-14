@@ -1,5 +1,5 @@
 interface:
   display_name: "UX Design"
-  short_description: "Phase 3: job stories, mockups, user test"
+  short_description: "Phase 3: adaptive UX plan and acceptance criteria"
 policy:
   allow_implicit_invocation: false

@@ -2,15 +2,18 @@
 name: preliminary-study
 description: Phase 1 of a pre-project — survey what the code does today, the prior art outside it, the obvious blockers, and the questions the spec leaves open, then write the preliminary study document.
 disable-model-invocation: true
+metadata:
+  author: zooip
+  plugin: pre-project
 ---
 
 The preliminary study answers two questions: **what stands between today's code and this need, and what is already known and built around it?** It decides nothing. It maps the ground, so the exploration can choose a direction knowing where the traps are and which approaches exist.
 
-Read [../pre-project/references/conventions.md](../pre-project/references/conventions.md) first, and check the configuration it lists.
+Read [../pre-project/references/conventions.md](../pre-project/references/conventions.md) first, check the configuration it lists, and open the working memory.
 
 ## Process
 
-1. **Read the need.** The project from the argument: its description, comments, linked tickets and feedback. Restate the need in one paragraph, in the user's terms. Done when the user agrees with the restatement.
+1. **Read the need.** The project from the argument: its description, comments, linked tickets and feedback. Restate the need in one paragraph, in the user's terms. Done when the user agrees with the restatement and it is written in a batch: « The need » of `current.md`, with its needs (`B`) and constraints (`C`).
 2. **Survey the prior art.** Search the web for what is already known and built around this need. It comes in two halves, each with its kinds:
    - **Knowledge**, what the field knows about the problem itself:
      - **Norms**: rules a solution must or should respect: laws and regulations, industry standards, professional rules (accounting standards for a ledger, accessibility rules for a form);
@@ -33,9 +36,9 @@ Read [../pre-project/references/conventions.md](../pre-project/references/conven
    - **Sound**: a worry that turns out unfounded, with the reason.
 
    Each finding carries the code excerpt that proves it.
-5. **Find the spec axes.** List the big questions a solution must answer, and the gaps in the initial spec (cases it never mentions, actors it forgets, words it leaves vague). Give each question a concrete **scenario** that shows why it matters, and classify it as pivot or setting. Where the approaches are already visible, compare them in a table as working hypotheses, never as decisions; the prior art often reveals cases the spec never mentions, and a binding norm the spec ignores is a gap. Stay out of the solution: scope, ticket breakdown and estimates belong to later phases.
+5. **Find the spec axes.** List the big questions a solution must answer, and the gaps in the initial spec (cases it never mentions, actors it forgets, words it leaves vague). Give each question a concrete **scenario** that shows why it matters, and classify it as pivot or setting. Where the approaches are already visible, compare them in a table as working hypotheses, never as decisions; the prior art often reveals cases the spec never mentions, and a binding norm the spec ignores is a gap. Stay out of the solution: the later phases settle scope and the implementation contract. Record each question as an open question (`O`) in a batch.
 6. **List the files.** For each file a solution will likely touch: its role today and what would change. This is the map later agents start from.
-7. **Write the document**, after the summary/go-ahead step of the conventions, with these sections:
+7. **Write the document** in the working memory's `phases/`, after the summary/go-ahead step of the conventions, with these sections:
 
    | Section | Content |
    | -- | -- |
@@ -50,4 +53,4 @@ Read [../pre-project/references/conventions.md](../pre-project/references/conven
    | Questions to settle | Each spec question with its scenario, type, working hypothesis, who answers, where it lands |
    | Agent notes | Files read, code facts with `file:line` |
 
-Completion: every blocker and trap cites code, every prior-art entry links its source, every question has a scenario, every file the sequences cross is in the files table. Then point the user to `/exploration`.
+Completion: every blocker and trap cites code, every prior-art entry links its source, every question has a scenario, every file the sequences cross is in the files table. Its salient points (the major risks, the questions handed over) are in `current.md`. Then point the user to `/exploration`.

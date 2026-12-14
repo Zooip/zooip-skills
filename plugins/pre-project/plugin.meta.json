@@ -1,12 +1,27 @@
 {
-  "version": "0.4.0",
-  "description": "Pre-project skills: take a project from a loose need to agent-ready tickets in five phases (preliminary study, exploration, UX design, architecture, breakdown). Tracker- and docs-agnostic. The exploration phase needs the visual-grilling plugin.",
+  "version": "0.5.0",
+  "description": "Pre-project skills: turn a project need into a reviewed implementation mandate through preliminary study, exploration, UX design, architecture and consolidation. Tracker- and docs-agnostic.",
   "keywords": [
     "pre-project",
     "spec",
     "architecture",
-    "tickets"
+    "spec-review"
   ],
   "displayName": "Pre-project",
-  "shortDescription": "From a loose need to agent-ready tickets, in five documented phases"
+  "shortDescription": "From a loose need to a reviewed implementation mandate",
+  "harnesses": [
+    "claude",
+    "codex"
+  ],
+  "channels": [
+    "public"
+  ],
+  "requires": {
+    "plugins": [
+      "visual-grilling"
+    ],
+    "external": [
+      "mattpocock-skills"
+    ]
+  }
 }

@@ -22,7 +22,7 @@ A design is judged on these, in addition to its job stories:
 
 ## Friction baseline
 
-The tools the end users work with today, against which every journey's physical and mental operations are counted:
+The tools the end users work with today, used when comparing physical and mental operations for selected journeys:
 
 | Task | Today's tool | Where to see it |
 | -- | -- | -- |
